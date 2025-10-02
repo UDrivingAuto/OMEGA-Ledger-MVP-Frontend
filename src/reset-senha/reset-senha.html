@@ -1,0 +1,33 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reset de Senha | Ledger</title>
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="reset-senha.css" />
+</head>
+
+<body class="reset-page">
+
+    <div class="reset-container">
+
+        <img src="../../assets/Logo Omega.png" alt="Projeto OMEGA" class="logo" />
+        <h2>Ledger</h2>
+
+        <form id="resetForm">
+            <p style="margin-top: 1rem;">Informe o seu ID de Usuário:</p>
+            <input type="text" id="username" placeholder="Usuário" required />
+            <p id="reset-error" style="color: red; margin-top: 1rem; display: none;"></p>
+            <button type="submit">Enviar</button>
+        </form>
+
+    </div>
+
+    <script src="reset-senha.js"></script>
+
+</body>
+
+</html>

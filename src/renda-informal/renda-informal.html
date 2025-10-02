@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Análise de Renda Informal</title>
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="renda-informal.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Análise de Renda Informal</h1>
+            <p>Faça o upload do extrato bancário em PDF</p>
+        </header>
+
+        <div class="main-content">
+
+            <div class="column">
+
+                <h2>Clientes Analisados</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Documento</th>
+                            <th>Data da Última Análise</th>
+                            <th>Banco</th>
+                            <th>Renda</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-clientes"></tbody>
+                </table>
+            </div>
+
+            <div class="column">
+
+                <h2>Extrato do Cliente</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Descrição</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-extrato"></tbody>
+                </table>
+
+            </div>
+
+            <div class="column">
+
+                <h2>Resumo do Cliente</h2>
+
+                <div class="botoes-analise">
+                    <button id="btn-novo-cliente" title="Novo Cliente"><i class="fas fa-user-plus"></i></button>
+                    <button id="btn-salvar-cliente" title="Salvar Análise do Cliente" style="display: none;"><i class="fas fa-save"></i></button>
+                    <button id="btn-nova-analise-cliente" title="Executar Nova Análise para esse Cliente" style="display: none;"><i class="fas fa-search-dollar"></i></button>
+                    <button id="btn-novo-descarte" title="Novo Descarte" style="display: none;"><i class="fas fa-minus"></i></button>
+                    <!--<button id="btn-excluir" title="Excluir Cliente" style="display: none;"><i class="fas fa-trash-alt"></i></button>-->
+                </div>
+
+                <div id="add-descartar-container" style="display: none; margin-top: 1rem;">
+                    <input type="text" id="add-descartar" placeholder="Descreva o crédito a descartar" style="width: 70%; padding: 0.5rem;">
+                    <button id="btn-ok-add-descartar" type="button">Ok</button>
+                    <button id="btn-cancelar-add-descartar" type="button">Cancelar</button>
+                </div>
+
+                <form id="upload-form" enctype="multipart/form-data" style="display: none;">
+                    <label for="file-input" class="custom-file-upload">Escolher Arquivo</label>
+                    <input type="file" id="file-input" accept=".pdf" />
+                    <button id="btn-enviar-arquivo" style="display: none;" type="submit">Enviar</button>
+                    <p id="message"></p>
+                </form>
+
+                <p id="resumo-nome-p" style="display: none;"><strong>Nome:</strong> <span id="resumo-nome"></span></p>
+                <p id="resumo-documento-p" style="display: none;"><strong>Documento:</strong> <span id="resumo-documento"></span></p>
+                <p id="resumo-status-p" style="display: none;"><strong>Status:</strong> <span id="resumo-status"></span></p>
+
+                <p id="resumo-observacao-p" style="display: none;"><strong>Observação do Analista:</strong></p>
+                <textarea id="resumo-observacao" style="display: none;"></textarea>
+
+                <p id="resumo-data-p" style="display: none;"><strong>Última Análise:</strong> <span id="resumo-data"></span></p>
+                <p id="resumo-banco-p" style="display: none;"><strong>Banco:</strong> <span id="resumo-banco"></span></p>
+                <p id="resumo-renda-p" style="display: none;"><strong>Renda:</strong> <span id="resumo-renda"></span></p>
+
+                <table id="tabela-descarte-geral" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Créditos para Descarte</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-descarte"></tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="modal-novo-cliente" class="modal-overlay hidden">
+
+        <div class="modal-content">
+
+            <h2>Novo Cliente</h2>
+
+            <label for="nome-cliente">Nome do Cliente</label>
+            <input type="text" id="nome-cliente" placeholder="Digite o nome completo" />
+            <label for="doc-cliente">Número do Documento</label>
+            <input type="text" id="doc-cliente" placeholder="Digite o CPF/CNPJ" />
+            <p id="mensagem-erro-modal" style="color: red; margin-top: 1rem;"></p>
+
+            <div id="descartar-container" style="margin-top: 1.5rem;">
+
+                <button id="btn-descartar" type="button">Crédito a Descartar</button>
+
+                <div id="input-descartar-container" style="display: none; margin-top: 1rem;">
+                    <input type="text" id="input-descartar" placeholder="Descreva o crédito a descartar" style="width: 70%; padding: 0.5rem;">
+                    <button id="btn-ok-descartar" type="button">Ok</button>
+                </div>
+
+                <p id="contador-descartar" style="margin-top: 1rem; font-weight: bold;">Total de Créditos a Descartar: 0</p>
+
+            </div>
+
+            <div class="modal-buttons">
+                <button id="btn-cancelar-modal">Cancelar</button>
+                <button id="btn-confirmar-modal">Confirmar</button>
+            </div>
+
+        </div>
+        
+    </div>
+
+    <script src="renda-informal.js"></script>
+    <script src="../../functions/validations.js"></script>
+    <script src="../../functions/formats.js"></script>
+    <script src="../../functions/dadosBancarios.js"></script>
+    <script src="../../functions/inatividade.js"></script>
+
+</body>
+
+</html>

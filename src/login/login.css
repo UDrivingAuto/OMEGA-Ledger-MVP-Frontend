@@ -1,0 +1,62 @@
+/** Login - Start **/
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #e5e7eb;
+}
+
+.login-page .login-container {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 300px;
+}
+
+.login-page .login-container .logo {
+    width: 120px;
+}
+
+.login-page .login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.login-page .login-container form input,
+.login-page .login-container form button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 4px;
+}
+
+.login-page .login-container form input {
+    border: 1px solid #ccc;
+}
+
+.login-page .login-container form button {
+    background: #1a202c;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.login-page .login-container form button:hover {
+    background: #4b5563;
+}
+
+.login-page .login-container form .reset-link {
+    margin-top: 10px;
+}
+
+.login-page .login-container form .reset-link a {
+    color: #1a202c;
+    text-decoration: none;
+}
+/** Login - End **/

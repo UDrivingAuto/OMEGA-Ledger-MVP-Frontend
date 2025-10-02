@@ -1,0 +1,62 @@
+/** Reset - Start **/
+.reset-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #e5e7eb;
+}
+
+.reset-page .reset-container {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 300px;
+}
+
+.reset-page .reset-container .logo {
+    width: 120px;
+}
+
+.reset-page .reset-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reset-page .reset-container form input,
+.reset-page .reset-container form button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 4px;
+}
+
+.reset-page .reset-container form input {
+    border: 1px solid #ccc;
+}
+
+.reset-page .reset-container form button {
+    background: #1a202c;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.reset-page .reset-container form button:hover {
+    background: #4b5563;
+}
+
+.reset-page .reset-container form .reset-link {
+    margin-top: 10px;
+}
+
+.reset-page .reset-container form .reset-link a {
+    color: #1a202c;
+    text-decoration: none;
+}
+/** Reset - End **/
