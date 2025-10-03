@@ -303,7 +303,7 @@ async function fetchClientes() {
     try {
 
         console.log(usuario);
-        const response = await fetch(`http://localhost:4000/api/informal?operador=${usuario.userId}`);
+        const response = await fetch(`https://omega-ledger-mvp-backend.onrender.com/api/informal?operador=${usuario.userId}`);
 
         if (!response.ok) {
             const errorMessage = response.status === 404 ? 'API endpoint não encontrado.' :
@@ -665,7 +665,7 @@ uploadForm.addEventListener('submit', async function (e) {
 
     try {
 
-        const response = await fetch('http://localhost:4000/api/upload', {
+        const response = await fetch('https://omega-ledger-mvp-backend.onrender.com/api/upload', {
             method: 'POST',
             body: formData,
         });
@@ -756,7 +756,7 @@ btnSalvarCliente.addEventListener('click', async () => {
 
     try {
 
-        const response = await fetch('http://localhost:4000/api/informal', {
+        const response = await fetch('https://omega-ledger-mvp-backend.onrender.com/api/informal', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

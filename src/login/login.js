@@ -18,7 +18,7 @@ loginForm.addEventListener('submit', async function (e) {
 
     try {
 
-        const response = await fetch('http://localhost:4000/api/users', {
+        const response = await fetch('https://omega-ledger-mvp-backend.onrender.com/api/users', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
